@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عرض ملف PDF</title>
+    <style>
+        /*
+        تنسيقات CSS لجعل العرض يملأ الشاشة بالكامل ويتوافق مع الجوال
+        */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .pdf-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pdf-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .no-support {
+            text-align: center;
+            padding: 20px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pdf-container">
+        <iframe src="your-file-name.pdf">
+            <div class="no-support">
+                <p>عذرًا، متصفحك لا يدعم عرض ملفات PDF مباشرة.</p>
+                <p>يمكنك تحميل الملف من <a href="your-file-name.pdf" download>هذا الرابط</a>.</p>
+            </div>
+        </iframe>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const iframe = document.querySelector('iframe');
+            if (iframe) {
+                iframe.addEventListener('load', () => {
+                    try {
+                        const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+                        const links = iframeDoc.querySelectorAll('a');
+                        links.forEach(link => {
+                            link.setAttribute('target', '_blank');
+                        });
+                    } catch (e) {
+                        console.error('فشل الوصول إلى محتوى iframe بسبب سياسة CORS أو عدم وجود محتوى.');
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
